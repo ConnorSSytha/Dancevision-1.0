@@ -1,0 +1,31 @@
+[project]
+name = "dancevision-backend"
+version = "0.1.0"
+description = "DanceVision: local-first choreography learning and motion analysis backend"
+readme = "../README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "models: tests that run real ML model inference (need downloaded weights; slower)",
+    "slow: long-running tests (real videos, full pipelines)",
+    "gpu: tests that require a GPU accelerator (CUDA or MPS)",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning:mediapipe.*",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["E501", "B008", "SIM105", "SIM108"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
+"app/schemas/__init__.py" = ["F401"]

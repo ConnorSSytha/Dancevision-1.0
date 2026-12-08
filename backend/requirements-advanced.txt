@@ -1,0 +1,16 @@
+# Optional advanced backends. The app runs without these; each backend reports
+# itself as unavailable (with the reason) when its packages are missing.
+#
+# RTMPose (top-down 2D pose, ONNX Runtime; CoreML EP on Apple Silicon, CUDA EP via onnxruntime-gpu)
+onnxruntime>=1.18            # verified 1.32.0 (NVIDIA users: replace with onnxruntime-gpu)
+# NOTE: rtmlib must be installed with `pip install --no-deps rtmlib` because it declares
+# both opencv-python and opencv-contrib-python, which conflict. scripts/setup.sh does this.
+#
+# SAM 2 video segmentation (official Meta SAM 2.1 weights via Hugging Face Transformers port)
+torch>=2.5                   # verified 2.15.0 (MPS available on Apple Silicon)
+torchvision>=0.20            # verified 0.29.2
+transformers>=4.56           # verified 5.24.0 (Sam2VideoModel / Sam2VideoProcessor)
+huggingface-hub>=0.24        # verified 2.4.0
+#
+# SAM 3D Body is NOT installed by default: it needs the facebookresearch/sam-3d-body repo,
+# gated checkpoints, and (as of its upstream estimator) an NVIDIA CUDA GPU. See docs/MODELS.md.
